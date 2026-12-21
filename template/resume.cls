@@ -25,7 +25,8 @@
   \RequirePackage[utf8]{inputenc}
   \RequirePackage[scaled=0.92]{helvet}
   \RequirePackage{microtype}
-  \DisableLigatures{encoding = *, family = *}
+  % [f]: only fi, fl, ff...; keeps -- (en dash) and --- (em dash).
+  \DisableLigatures[f]{encoding = *, family = *}
 \fi
 \renewcommand{\familydefault}{\sfdefault}
 \RequirePackage{enumitem}
