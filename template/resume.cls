@@ -88,6 +88,8 @@
   {\normalfont\large\bfseries}
   {}{0em}{\MakeUppercase}[\vspace{-0.6ex}\rule{\textwidth}{0.7pt}]
 \titlespacing*{\section}{0pt}{1.6ex plus 0.4ex}{0.9ex}
+% Never leave a section heading alone at the bottom of a page.
+\preto\section{\needspace{6\baselineskip}}
 
 % ---------------------------------------------------------------------------
 % Header block
@@ -113,16 +115,17 @@
 % ---------------------------------------------------------------------------
 % \cventry[note]{Organisation}{Location}{Role \cvdot{} team/domain}{Date range}
 % Line 1: bold organisation, location right-aligned.
-% Line 2: role line, italic dates right-aligned. The optional note (e.g.
+% Line 2: grey italic role line, italic dates right-aligned. The optional note (e.g.
 % Part-time, Contract, Internship) is appended to the role line.
 % The location and dates get their own right-hand cells (rather than living in
 % one "Org -- Location" string) so they align the way the reference layout does.
+\definecolor{cvgrey}{gray}{0.35}
 \newcommand{\cventry}[5][]{%
   \needspace{5\baselineskip}% keep the header with at least its first bullet
   \vspace{0.9ex}%
   \begin{tabularx}{\textwidth}{@{}X@{\hspace{1.5em}}r@{}}
     \textbf{#2} & #3\\
-    #4\ifblank{#1}{}{\cvdot{}#1} & \textit{#5}
+    {\leavevmode\color{cvgrey}\itshape #4\ifblank{#1}{}{\cvdot{}#1}} & \textit{#5}
   \end{tabularx}\par
   \vspace{-0.4ex}%
 }
