@@ -1,8 +1,11 @@
-\cventry{Institut Teknologi Bandung (WRAM) -- Bandung, ID}{Oct 2026 -- Present}{Forward Deployed Engineer}
+% Current role: present tense. Each variant gets at most four bullets plus Tech.
+\cventry[Contract]{Institut Teknologi Bandung (ITB), WRAM}{Bandung, ID}
+        {Forward Deployed Engineer \cvdot{} Admission \& Academic Platform}{Oct 2026 -- Present}
 \begin{cvbullets}
-  \cvitemif{full,softeng}{Embedded with administrative staff of ITB's 12 faculties and schools and the Directorate of Education: ran discovery, turned pain points into requirements, and shipped them as production software on ITB's integrated platform (Go, Vue 3/TypeScript, PostgreSQL, OpenAPI).}
-  \cvitemif{full,softeng}{Replaced the legacy international and non-degree admission system with a stage-driven workflow that follows how staff actually work: bulk Excel nomination, check-in, NIM, visa, and check-out. Generates stamped and signed Letters of Acceptance as PDFs and emails visa requests automatically.}
-  \cvitemif{full,softeng}{Built the applicant-facing admission portal on its own database: Google Sign-In, guided profile wizard, ranked study-program choices, document upload, and submission locked to a profile snapshot.}
-  \cvitemif{full,softeng}{Built the partnerships module: QS/THE university rankings imported from Excel with suggested institution matches, partner rankings shown beside each agreement, and PDF export of agreements.}
-  \cvitemif{full,softeng}{Shipped ${\sim}140$ commits across 28+ tracked features in a team monorepo (1,300+ files; 600+ Go and 850+ frontend tests). Protected a shared legacy database with optimistic concurrency (409 on stale edits), an application-side audit trail, forward-only migrations, and ADRs.}
+  \cvitemif{full,ai,data,consult,em}{Lead discovery and requirements gathering with \textbf{\textasciitilde{}50 administrative staff} across ITB's \textbf{12 faculties and schools} and the Directorate of Education, turning manual workflows into prioritized features on ITB's integrated platform.}
+  \cvitemif{full,softeng,ai,data,consult,em}{Replaced the legacy international and non-degree admission system (\textbf{\textasciitilde{}1,000 applicants}) with a stage-driven workflow: bulk Excel nomination, check-in, student ID (NIM), visa, check-out. Automated Letter of Acceptance (LoA) PDFs cut issuance from \textbf{\textasciitilde{}15 minutes to one click}.}
+  \cvitemif{full,softeng,ai,consult,em}{Extend the platform to outbound mobility and admission for \textbf{\textasciitilde{}10,000 users} and academic services for \textbf{\textasciitilde{}6,000 active students}, plus a partnerships module that imports QS/THE rankings for \textbf{\textasciitilde{}500 institutions} from Excel.}
+  \cvitemif{full,softeng,data,consult}{Analyze the legacy SIX database with \textbf{SQL} to derive workflow stages from existing business data; keep SIX as the system of record and store new data in a separate \textbf{PostgreSQL} database, guarded by optimistic concurrency (HTTP 409 on stale edits) and an audit trail.}
+  \cvitemif{softeng,em}{Refactored duplicated section handlers into a shared Go framework, shrinking the HTTP handler layer from \textbf{\textasciitilde{}330 to \textasciitilde{}130 lines (-60\%)}; ship in a monorepo guarded by \textbf{600+ Go} and \textbf{850+ frontend} tests, Playwright, and Architecture Decision Records (ADRs).}
+  \cvitemif{full,softeng,ai,data,consult,em}{Tech: \textbf{Go, Vue 3, TypeScript, PostgreSQL, Redis, OpenAPI, Entra ID SSO, Docker, Google Cloud Build}}
 \end{cvbullets}

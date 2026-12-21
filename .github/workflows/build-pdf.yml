@@ -35,6 +35,8 @@ jobs:
             variants/software-engineer.tex
             variants/ai-ml-engineer.tex
             variants/data-engineer.tex
+            variants/it-consultant.tex
+            variants/engineering-manager.tex
           latexmk_use_xelatex: false
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -outdir=build
 
@@ -56,6 +58,8 @@ jobs:
           rename_to software-engineer Software_Engineer
           rename_to ai-ml-engineer AI_ML_Engineer
           rename_to data-engineer Data_Engineer
+          rename_to it-consultant IT_Consultant
+          rename_to engineering-manager Engineering_Manager
 
       - name: Upload PDFs as workflow artifact
         uses: actions/upload-artifact@v4

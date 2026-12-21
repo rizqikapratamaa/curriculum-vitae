@@ -1,4 +1,6 @@
-% Full CV -- every section, generalist framing. Mirrors the original PDF.
+% Full CV -- every section, generalist framing.
+% Order follows the reference layout: Summary > Experience > Ventures > Leadership
+% > Education (with awards) > Publications > Technical Skills.
 % Compile from the repository root: latexmk -pdf variants/full.tex
 \documentclass{template/resume}
 \cvsetvariant{full}
@@ -6,21 +8,18 @@
 \begin{document}
 \input{content/header}
 
-\cvsummary{Software engineer (Go, TypeScript, Flutter, React Native) who ships production platforms end to end: ITB's new international admissions system, a financial-literacy platform with B2B billing at SpedGrow, and Ulinify's AI-verified sustainability app as CTO. Builds with AI coding agents (Claude Code, Codex) inside tests, ADRs, and CI. Computer Science graduate of Institut Teknologi Bandung, IEEE ICAICTA 2026 author on multi-agent RAG, and Anugerah Citra Ganesha awardee.}
+\cvsummary{Software engineer with production experience in \textbf{Go, TypeScript, and Python}, building full-stack platforms with \textbf{LLM-powered features}. At Institut Teknologi Bandung (ITB), builds admission and academic systems for \textbf{\textasciitilde{}10,000 users} and automated Letter of Acceptance issuance from \textasciitilde{}15 minutes to one click. Co-founder and CTO of Ulinify. Author of an \textbf{IEEE ICAICTA 2026} paper on multi-agent Retrieval-Augmented Generation (RAG); \textbf{1st of 227 teams} at FindIT! 2025.}
 
-\input{content/education}
-
-\section{Professional Experience}
+\section{Experience}
 \input{content/experience/itb-wram}
-\input{content/experience/ulinify}
 \input{content/experience/spedgrow}
 \input{content/experience/oviatech}
 \input{content/experience/magna}
 % Detached from the Full CV for length; still used by the software-engineer variant:
 % \input{content/experience/delegasi}
 
-\input{content/achievements}
-\input{content/publications}
+\section{Ventures \& Projects}
+\input{content/experience/ulinify}
 
 \section{Leadership \& Teaching}
 \input{content/projects/km-itb}
@@ -31,6 +30,7 @@
 % \input{content/projects/hmif}
 % \input{content/projects/krsri}
 
+\input{content/education}
+\input{content/publications}
 \input{content/skills/skills-full}
-\input{content/certifications}
 \end{document}

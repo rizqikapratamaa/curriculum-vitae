@@ -1,31 +1,29 @@
-% AI/ML Engineer variant -- research and modelling framing.
-% Order: education first, because the thesis is the strongest AI signal and its
-% expanded description carries real technical detail. AI Lab leads the projects
-% section, and the data-competition achievements are kept in full.
+% AI/ML Engineer variant -- applied LLM / research framing.
+% The thesis result leads the summary; AI Lab and GDoC carry the teaching signal.
 \documentclass{template/resume}
 \cvsetvariant{ai}
 
 \begin{document}
 \input{content/header}
 
-\cvsummary{AI/ML Engineer and Computer Science graduate from Institut Teknologi Bandung, working at the intersection of applied research and production systems. Thesis research developed process-supervised multi-agent Retrieval-Augmented Generation for constraint satisfaction in recommendation, presented at IEEE ICAICTA 2026. Professionally, has shipped an LLM-driven recommendation system and the MLOps pipelines that train, deploy, and monitor it. Former teaching assistant for Artificial Intelligence, Machine Learning, and Computational Logic, designer of Gemini-centred AI curricula, and a national finalist in data mining competitions.}
+\cvsummary{AI engineer with production experience in \textbf{Python, Go, and TypeScript}, specializing in \textbf{Large Language Model (LLM)} applications, \textbf{Retrieval-Augmented Generation (RAG)}, and multi-agent systems. Thesis research on process-supervised multi-agent RAG reached \textbf{96\%} constraint satisfaction vs \textbf{70\%} for baseline RAG, presented at \textbf{IEEE ICAICTA 2026}. As Ulinify CTO, ships OpenAI vision verification at \textbf{\textasciitilde{}95\% accuracy} against manual review. \textbf{1st of 227 teams} at FindIT! 2025.}
 
-\input{content/education}
-
-\section{Projects \& Research Experience}
-\input{content/projects/ai-lab}
-\input{content/projects/gdoc}
-\input{content/projects/krsri}
-\input{content/projects/arkavidia}
-
-\section{Professional Experience}
-\input{content/experience/ulinify}
+\section{Experience}
+\input{content/experience/itb-wram}
 \input{content/experience/spedgrow}
 \input{content/experience/oviatech}
 \input{content/experience/magna}
 
-\input{content/achievements}
+\section{Ventures \& Projects}
+\input{content/experience/ulinify}
+\input{content/projects/krsri}
+
+\section{Research \& Teaching}
+\input{content/projects/ai-lab}
+\input{content/projects/gdoc}
+\input{content/projects/arkavidia}
+
+\input{content/education}
 \input{content/publications}
 \input{content/skills/skills-ai}
-\input{content/certifications}
 \end{document}

@@ -6,15 +6,34 @@
 \LoadClass[letterpaper,10pt]{article}
 
 \RequirePackage[left=0.55in,right=0.55in,top=0.5in,bottom=0.5in]{geometry}
-\RequirePackage[T1]{fontenc}
-\RequirePackage[utf8]{inputenc}
-\RequirePackage{newtxtext}
-\RequirePackage{newtxmath}
+% Fonts: a Helvetica clone, matching the sans-serif reference layout, with
+% ligatures (fi, fl, ff) switched off so ATS parsers never see ligature glyphs.
+% CI compiles with pdfLaTeX; the XeTeX branch serves local builds with tectonic.
+% Both fonts are URW Nimbus Sans derivatives, so metrics and page breaks match.
+\RequirePackage{iftex}
+\ifXeTeX
+  \RequirePackage{fontspec}
+  \defaultfontfeatures{Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic, Scale=0.92,
+    Ligatures={NoCommon}}
+  \setmainfont{texgyreheros}
+  \setsansfont{texgyreheros}
+\else
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[scaled=0.92]{helvet}
+  \RequirePackage{microtype}
+  \DisableLigatures{encoding = *, family = *}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
 \RequirePackage{enumitem}
 \RequirePackage{titlesec}
 \RequirePackage{tabularx}
 \RequirePackage{xcolor}
 \RequirePackage{etoolbox}
+\RequirePackage{needspace}
 % bookmarks=false: section titles are uppercased through \MakeUppercase, which
 % is awkward to expand inside PDF bookmarks, and a CV has no use for an outline.
 \RequirePackage[hidelinks,bookmarks=false]{hyperref}
@@ -24,6 +43,9 @@
 \setlength{\tabcolsep}{0pt}
 \raggedbottom
 \raggedright
+% No hyphenation: a split keyword ("Ten-sorFlow") no longer matches in an ATS.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
 % ---------------------------------------------------------------------------
 % Variant tagging
@@ -35,7 +57,7 @@
 % Tags are matched literally -- there is deliberately no wildcard. Two phrasings
 % of the same fact (e.g. a long and a short thesis line) can therefore never
 % both fire, because no variant name appears in both tag lists.
-% Valid tags: full, softeng, ai, data.
+% Valid tags: full, softeng, ai, data, consult, em.
 
 \def\cv@variant{full}
 \newcommand{\cvsetvariant}[1]{\def\cv@variant{#1}}
@@ -69,17 +91,18 @@
 % ---------------------------------------------------------------------------
 % Header block
 % ---------------------------------------------------------------------------
-% \cvheader{Name}{contact line 1}{contact line 2}
-\newcommand{\cvheader}[3]{%
+% \cvheader{Name}{one contact line}
+\newcommand{\cvheader}[2]{%
   \begin{center}
-    {\LARGE\bfseries #1}\\[0.6ex]
-    {\small #2}\\[0.35ex]
-    {\small #3}
+    {\LARGE\bfseries #1}\\[0.5ex]
+    {\small #2}
   \end{center}
-  \vspace{-0.8ex}%
+  \vspace{-1ex}%
 }
 
 \newcommand{\cvsep}{\hspace{0.4em}|\hspace{0.4em}}
+% Middle dot between role and team/domain on the role line.
+\newcommand{\cvdot}{\hspace{0.35em}\textperiodcentered\hspace{0.35em}}
 
 % Profile / summary paragraph.
 \newcommand{\cvsummary}[1]{{\small #1}\par\vspace{0.4ex}}
@@ -87,22 +110,27 @@
 % ---------------------------------------------------------------------------
 % Entries
 % ---------------------------------------------------------------------------
-% \cventry[note]{Organisation - Location}{Date range}{Role}
-% The optional note (e.g. Part-time, Contract) is appended to the role line.
-\newcommand{\cventry}[4][]{%
-  \vspace{0.7ex}%
-  \begin{tabularx}{\textwidth}{@{}X r@{}}
-    \textbf{#2} & #3
+% \cventry[note]{Organisation}{Location}{Role \cvdot{} team/domain}{Date range}
+% Line 1: bold organisation, location right-aligned.
+% Line 2: role line, italic dates right-aligned. The optional note (e.g.
+% Part-time, Contract, Internship) is appended to the role line.
+% The location and dates get their own right-hand cells (rather than living in
+% one "Org -- Location" string) so they align the way the reference layout does.
+\newcommand{\cventry}[5][]{%
+  \needspace{5\baselineskip}% keep the header with at least its first bullet
+  \vspace{0.9ex}%
+  \begin{tabularx}{\textwidth}{@{}X@{\hspace{1.5em}}r@{}}
+    \textbf{#2} & #3\\
+    #4\ifblank{#1}{}{\cvdot{}#1} & \textit{#5}
   \end{tabularx}\par
-  \textit{#4\ifblank{#1}{}{ (#1)}}\par
-  \vspace{-0.3ex}%
+  \vspace{-0.4ex}%
 }
 
 % Entry with no role line (achievements, certifications).
 % \cvrecord{Title - Location}{Date}
 \newcommand{\cvrecord}[2]{%
   \vspace{0.7ex}%
-  \begin{tabularx}{\textwidth}{@{}X r@{}}
+  \begin{tabularx}{\textwidth}{@{}X@{\hspace{1.5em}}r@{}}
     \textbf{#1} & #2
   \end{tabularx}\par
   \vspace{-0.3ex}%
@@ -125,17 +153,14 @@
   before=\small,
 }
 
-% Tight bullet list used for the skills section (no surrounding entry).
-\newlist{cvskills}{itemize}{1}
-\setlist[cvskills]{
-  label=\textbullet,
-  leftmargin=1.4em,
-  labelsep=0.5em,
-  topsep=0.3ex,
-  itemsep=0.2ex,
-  parsep=0pt,
-  partopsep=0pt,
-  before=\small,
-}
+% Skills block: bold category label on the left, comma-separated items on the
+% right. Each row is typeset label-then-items, so text extraction stays in
+% reading order.
+% \begin{cvskills} \cvskill{Label}{items} ... \end{cvskills}
+\newenvironment{cvskills}
+  {\par\vspace{0.3ex}\small\renewcommand{\arraystretch}{1.1}%
+   \tabularx{\textwidth}{@{}>{\bfseries}p{10.8em}@{}X@{}}}
+  {\endtabularx\par}
+\newcommand{\cvskill}[2]{#1 & #2\\}
 
 \endinput

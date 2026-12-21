@@ -1,8 +1,11 @@
-\cventry{Ulinify -- Bandung, ID}{Aug 2026 -- Present}{Chief Technology Officer}
+% Venture, current: present tense. Stats read from the production database on
+% 21 Dec 2026 (beta opened 5 Dec 2026).
+\cventry{Ulinify}{Bandung, ID}
+        {Co-founder \& Chief Technology Officer (CTO) \cvdot{} Sustainability Rewards App}{Aug 2026 -- Present}
 \begin{cvbullets}
-  \cvitemif{full,softeng,ai}{Set technical direction and built Ulinify, a sustainability app that turns everyday eco-actions into rewards, end to end across four repositories: React Native app (Android and iOS), Express/Bun API on PostgreSQL (${\sim}140$ endpoints, 10 migrations), admin and vendor console, and an Astro landing site.}
-  \cvitemif{full,softeng,ai}{Built AI features that run in production: OpenAI vision verifies photo proof of eco-actions, an AI mission generator avoids repeating a user's past missions, and AI estimates the CO\textsubscript{2} savings of partner-created missions.}
-  \cvitemif{full,softeng,ai}{Designed anti-abuse controls: rejection of reused proof photos, disposable-email blocking, rate limiting, and GPS missions that pause, resume, and never bridge recording gaps.}
-  \cvitemif{full,softeng,ai}{Built a two-sided marketplace: partner vendors create missions and rewards and redeem vouchers at a cashier screen, while staff run a review queue, notifications, and an audit log. Added referrals and a streak and daily-task loop for retention.}
-  \cvitemif{full,softeng,ai}{Run production on Docker with a Caddy TLS proxy and CI/CD deploying \texttt{main} to production and a staging branch to staging. Deliver with Claude Code, Codex, Hermes Agent, and n8n, guarded by 40+ test files.}
+  \cvitemif{full,softeng,ai,data,consult,em}{Lead all engineering in a \textbf{3-person founding team}, building the product end to end: \textbf{React Native} app (live as a web app), \textbf{Express/Bun} API on \textbf{PostgreSQL} (\textbf{\textasciitilde{}140 endpoints}), vendor console, and \textbf{Astro} site.}
+  \cvitemif{full,softeng,ai,data,consult,em}{Launched the beta in Dec 2026: \textbf{32 users} and \textbf{80 eco-action submissions} in the first \textbf{2 weeks}, with \textbf{72\%} of users active in the last 30 days.}
+  \cvitemif{full,ai,data}{Benchmarked \textbf{OpenAI vision} photo verification against manual review at \textbf{\textasciitilde{}95\% accuracy}, then automated proof checks; built an AI mission generator that avoids repeating a user's past missions.}
+  \cvitemif{softeng}{Designed anti-abuse controls: 64-bit \textbf{dHash} rejection of reused photos, disposable-email blocking, rate limiting, and GPS missions that never bridge recording gaps.}
+  \cvitemif{softeng,em}{Deploy with \textbf{Docker}, \textbf{Caddy} TLS, and \textbf{GitHub Actions} CI/CD to a Contabo VPS (main to production, staging branch to staging), backed by \textbf{40+ test files}.}
 \end{cvbullets}
