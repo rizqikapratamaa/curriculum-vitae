@@ -87,13 +87,14 @@
 % ---------------------------------------------------------------------------
 % Entries
 % ---------------------------------------------------------------------------
-% \cventry{Organisation - Location}{Date range}{Role}
-\newcommand{\cventry}[3]{%
+% \cventry[note]{Organisation - Location}{Date range}{Role}
+% The optional note (e.g. Part-time, Contract) is appended to the role line.
+\newcommand{\cventry}[4][]{%
   \vspace{0.7ex}%
   \begin{tabularx}{\textwidth}{@{}X r@{}}
-    \textbf{#1} & #2
+    \textbf{#2} & #3
   \end{tabularx}\par
-  \textit{#3}\par
+  \textit{#4\ifblank{#1}{}{ (#1)}}\par
   \vspace{-0.3ex}%
 }
 
